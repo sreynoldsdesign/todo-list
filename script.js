@@ -2,6 +2,7 @@ let tasks = [];
 const input = document.querySelector("#taskInput")
 const button = document.querySelector("#addBtn")
 const list = document.querySelector("#taskList")
+let currentFilter = "all";
 
 button.addEventListener("click", function(){
     if (input.value === ""){

@@ -1,4 +1,10 @@
 let tasks = [];
+const savedTasks = localStorage.getItem("tasks");
+
+if (savedTasks){
+    tasks = JSON.parse(savedTasks);
+}
+
 const input = document.querySelector("#taskInput")
 const button = document.querySelector("#addBtn")
 const list = document.querySelector("#taskList")
@@ -21,10 +27,37 @@ button.addEventListener("click", function(){
     renderTasks();
 })
 
+document.querySelector("#allBtn").addEventListener("click", function(){
+    currentFilter = "all";
+    renderTasks();
+});
+
+document.querySelector("#activeBtn").addEventListener("click", function(){
+    currentFilter = "active";
+    renderTasks();
+});
+
+document.querySelector("#doneBtn").addEventListener("click", function(){
+    currentFilter = "completed";
+    renderTasks();
+});
+
+function getFilteredTasks(){
+    if (currentFilter === "active"){
+        return tasks.filter(task => !task.completed);
+    }
+
+    if (currentFilter === "completed"){
+        return tasks.filter(task => task.completed);
+    }
+
+    return tasks;
+}
+
 function renderTasks() {
     list.innerHTML = "";
 
-    tasks.forEach(function(task,index){
+    getFilteredTasks().forEach(function(task,index){
         const li = document.createElement("li");
 
         const deleteBtn = document.createElement("button");
@@ -48,9 +81,13 @@ function renderTasks() {
         li.appendChild(deleteBtn);
         list.appendChild(li);
     });
+
+    localStorage.setItem("tasks",JSON.stringify(tasks));
 }
 
 function deleteTask(index){
     tasks.splice(index,1);
     renderTasks();
 }
+
+renderTasks();
